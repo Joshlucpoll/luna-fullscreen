@@ -12,7 +12,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		39D0EDF12727371050842BCE /* LunaFullscreen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LunaFullscreen.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		39D0EDF12727371050842BCE /* LunaFullscreen.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LunaFullscreen.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6D5430865AEC7964EAACB262 /* LunaFullscreenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LunaFullscreenApp.swift; sourceTree = "<group>"; };
 		C1BDB73C3A8E24D0E053D58F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		EE02935CE9DE17204470E80D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -76,6 +76,7 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					C87D90BFC740706C881B7680 = {
+						DevelopmentTeam = 7WM5YQX5HR;
 						ProvisioningStyle = Automatic;
 					};
 				};
