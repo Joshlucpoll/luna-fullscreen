@@ -1,0 +1,36 @@
+{
+  "name": "Luna Fullscreen",
+  "subtitle": "Amazon Luna on iPad, edge to edge",
+  "description": "A tiny wrapper that runs Amazon Luna full screen on iPad, with no status bar, home indicator or browser chrome. Unofficial; not affiliated with Amazon.",
+  "iconURL": "https://raw.githubusercontent.com/Joshlucpoll/luna-fullscreen/main/LunaFullscreen/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+  "website": "https://github.com/Joshlucpoll/luna-fullscreen",
+  "tintColor": "#9146FF",
+  "featuredApps": ["com.joshpollard.LunaFullscreen"],
+  "apps": [
+    {
+      "name": "Luna Fullscreen",
+      "bundleIdentifier": "com.joshpollard.LunaFullscreen",
+      "developerName": "Josh Pollard",
+      "subtitle": "Amazon Luna on iPad, edge to edge.",
+      "localizedDescription": "Safari won't let a web app hide the iPad status bar or home indicator, so Luna never quite fills the screen. Luna Fullscreen runs Amazon Luna in a full-screen web view and tells Luna it's an installed web app.\n\n• No status bar, home indicator or browser chrome\n• Amazon sign-in stays in the app\n• No auto-lock while you play with a controller\n\niPad only, landscape, iOS 17+. Unofficial; not affiliated with Amazon.",
+      "iconURL": "https://raw.githubusercontent.com/Joshlucpoll/luna-fullscreen/main/LunaFullscreen/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "#9146FF",
+      "category": "games",
+      "screenshots": {
+        "ipad": [
+          {
+            "imageURL": "https://raw.githubusercontent.com/Joshlucpoll/luna-fullscreen/main/assets/readme/source/ipad-home.jpg",
+            "width": 1600,
+            "height": 1200
+          }
+        ]
+      },
+      "versions": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}

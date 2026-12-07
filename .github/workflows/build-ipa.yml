@@ -39,3 +39,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" LunaFullscreen.ipa --title "Luna Fullscreen $GITHUB_REF_NAME" --generate-notes
+      # Point the SideStore/AltStore source (apps.json on main) at the new release.
+      - name: Update SideStore source
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          plist=build/Build/Products/Release-iphoneos/LunaFullscreen.app/Info.plist
+          version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$plist")
+          build=$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$plist")
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/LunaFullscreen.ipa"
+          cp LunaFullscreen.ipa /tmp/ && git fetch -q origin main && git checkout -q -B main origin/main
+          python3 scripts/update-source.py "$version" "$build" "$url" "$(stat -f%z /tmp/LunaFullscreen.ipa)" "$(date -u +%F)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "apps.json: $GITHUB_REF_NAME" && git push -q origin main
