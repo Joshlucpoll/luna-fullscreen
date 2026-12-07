@@ -5,7 +5,9 @@
   "iconURL": "https://raw.githubusercontent.com/Joshlucpoll/luna-fullscreen/main/LunaFullscreen/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
   "website": "https://github.com/Joshlucpoll/luna-fullscreen",
   "tintColor": "#9146FF",
-  "featuredApps": ["com.joshpollard.LunaFullscreen"],
+  "featuredApps": [
+    "com.joshpollard.LunaFullscreen"
+  ],
   "apps": [
     {
       "name": "Luna Fullscreen",
@@ -25,7 +27,17 @@
           }
         ]
       },
-      "versions": [],
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-12-07",
+          "downloadURL": "https://github.com/Joshlucpoll/luna-fullscreen/releases/download/v1.0.0/LunaFullscreen.ipa",
+          "size": 515690,
+          "minOSVersion": "17.0",
+          "localizedDescription": "See https://github.com/Joshlucpoll/luna-fullscreen/releases/tag/v1.0"
+        }
+      ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {}
