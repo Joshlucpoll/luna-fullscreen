@@ -1,4 +1,7 @@
 name: LunaFullscreen
+configFiles: # signing team, see Signing.xcconfig
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
 options:
   bundleIdPrefix: com.joshpollard
   deploymentTarget:
@@ -13,7 +16,6 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.joshpollard.LunaFullscreen
         TARGETED_DEVICE_FAMILY: "2"
         CODE_SIGN_STYLE: Automatic
-        DEVELOPMENT_TEAM: 7WM5YQX5HR # keeps Xcode signing set after `xcodegen generate`
         GENERATE_INFOPLIST_FILE: YES
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: "1"

@@ -12,6 +12,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		30007686D997C2DA013E4462 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		39D0EDF12727371050842BCE /* LunaFullscreen.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LunaFullscreen.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6D5430865AEC7964EAACB262 /* LunaFullscreenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LunaFullscreenApp.swift; sourceTree = "<group>"; };
 		C1BDB73C3A8E24D0E053D58F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -30,6 +31,7 @@
 		3E340D8B6DDDB52C28B05B02 = {
 			isa = PBXGroup;
 			children = (
+				BE8D96F5A6972A66331973B9 /* luna-fullscreen */,
 				71FA0158473D2045FEC776C2 /* LunaFullscreen */,
 				0A5E40716166BFA4F02BCE01 /* Products */,
 			);
@@ -43,6 +45,15 @@
 				6D5430865AEC7964EAACB262 /* LunaFullscreenApp.swift */,
 			);
 			path = LunaFullscreen;
+			sourceTree = "<group>";
+		};
+		BE8D96F5A6972A66331973B9 /* luna-fullscreen */ = {
+			isa = PBXGroup;
+			children = (
+				30007686D997C2DA013E4462 /* Signing.xcconfig */,
+			);
+			name = "luna-fullscreen";
+			path = .;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -76,7 +87,6 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					C87D90BFC740706C881B7680 = {
-						DevelopmentTeam = 7WM5YQX5HR;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -130,7 +140,6 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 7WM5YQX5HR;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LunaFullscreen/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -146,6 +155,7 @@
 		};
 		4D0CA89968336041C6E5DFE9 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 30007686D997C2DA013E4462 /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -214,7 +224,6 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 7WM5YQX5HR;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LunaFullscreen/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -230,6 +239,7 @@
 		};
 		BCDC453D5350E1A71266D211 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 30007686D997C2DA013E4462 /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
