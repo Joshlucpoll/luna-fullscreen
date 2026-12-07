@@ -3,6 +3,7 @@ import WebKit
 
 @main
 struct LunaFullscreenApp: App {
+    @Environment(\.scenePhase) private var phase
     var body: some Scene {
         WindowGroup {
             LunaWebView(url: URL(string: "https://luna.amazon.com")!)
@@ -10,6 +11,8 @@ struct LunaFullscreenApp: App {
                 .statusBarHidden(true)
                 .persistentSystemOverlays(.hidden) // auto-hide the home indicator
         }
+        // Playing with a Bluetooth controller never touches the screen, so stop auto-lock while open.
+        .onChange(of: phase) { _, p in UIApplication.shared.isIdleTimerDisabled = p == .active }
     }
 }
 
@@ -43,7 +46,11 @@ struct LunaWebView: UIViewRepresentable {
         // Open pop-ups (e.g. Amazon sign-in) in the same view; WKWebView drops them otherwise.
         func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
                      for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-            webView.load(navigationAction.request)
+            // Only real new-window links; a scripted blank popup must not replace the Luna session.
+            if navigationAction.targetFrame == nil, let scheme = navigationAction.request.url?.scheme?.lowercased(),
+               scheme == "https" || scheme == "http" {
+                webView.load(navigationAction.request)
+            }
             return nil
         }
     }
@@ -57,6 +64,7 @@ let pwaSpoof = #"""
   const realMatchMedia = window.matchMedia.bind(window);
   window.matchMedia = (query) => realMatchMedia(String(query).replace(
     /\(\s*display-mode\s*:\s*([a-z-]+)\s*\)/gi,
-    (_, mode) => mode.toLowerCase() === 'standalone' ? '(min-width: 0px)' : '(max-width: 0px)'));
+    // Stand-ins that stay valid inside compound queries; the false one can't match even in a 0x0 iframe.
+    (_, mode) => mode.toLowerCase() === 'standalone' ? '(min-width: 0px)' : '(min-height: 1px) and (max-height: 0px)'));
 })();
 """#

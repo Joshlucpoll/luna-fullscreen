@@ -22,6 +22,8 @@ targets:
       path: LunaFullscreen/Info.plist
       properties:
         CFBundleDisplayName: Luna
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UIRequiresFullScreen: true # opt out of multitasking so iPadOS honours the hidden status bar
         UIStatusBarHidden: true

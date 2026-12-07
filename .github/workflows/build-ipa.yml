@@ -1,0 +1,33 @@
+# Builds the unsigned iPad IPA (scripts/build-ipa.sh) for SideStore, which signs it on the iPad.
+# No signing secrets needed. Download it from the run's "Artifacts" section.
+name: Build IPA
+
+on:
+  push:
+    paths:
+      - LunaFullscreen/**
+      - LunaFullscreen.xcodeproj/**
+      - scripts/build-ipa.sh
+      - .github/workflows/build-ipa.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      # The project file needs Xcode 16+ (objectVersion 77).
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - run: scripts/build-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LunaFullscreen-ipa
+          path: LunaFullscreen.ipa
+          if-no-files-found: error
+          retention-days: 30
