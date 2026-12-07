@@ -5,6 +5,7 @@ name: Build IPA
 
 on:
   push:
+    branches: ['**']
     tags: ['v*'] # path filters don't apply to tag pushes
     paths:
       - LunaFullscreen/**
